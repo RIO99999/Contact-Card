@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Inter, Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #e8f0fe 0%, #f8f9fa 100%);
+        min-height: 100vh;
+        padding: 30px;
+        color: #202124;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+h1 {
+        color: #1b4f72;
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 42px;
+        letter-spacing: 0.02em;
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 30px;
+        align-items: start;
+        margin-bottom: 30px;
+    }
+
+    .hero-copy {
+        padding: 32px 36px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 24px;
+        box-shadow: 0 24px 80px rgba(66, 133, 244, 0.12);
+        border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .hero-copy h2 {
+        margin-bottom: 16px;
+        font-size: 32px;
+        color: #0b3d91;
+    }
+
+    .hero-copy p {
+        line-height: 1.7;
+        color: #444f5b;
+    }
+
+    .form-box {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 24px;
+        box-shadow: 0 24px 65px rgba(15, 23, 42, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .form-box input {
+        width: 100%;
+        padding: 16px;
+        margin: 10px 0;
+        border: 1px solid #dfe3e8;
+        border-radius: 14px;
+        font-size: 15px;
+        background: #f8fafc;
+    }
+
+.form-box input:focus{
+    outline:none;
+    border:2px solid #1a73e8;
+}
+
+.form-box button {
+        width: 100%;
+        padding: 16px;
+        border: none;
+        background: linear-gradient(135deg, #1b4f72, #4674d3);
+        color: white;
+        border-radius: 14px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 16px 30px rgba(27, 79, 114, 0.24);
+    }
+
+    .form-box button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 22px 40px rgba(27, 79, 114, 0.28);
+    }
+
+    #contactArea {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+    }
+
+.contact-card {
+        background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+        border-radius: 24px;
+        padding: 24px;
+        text-align: center;
+        box-shadow: 0 26px 70px rgba(15, 23, 42, 0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        border: 1px solid rgba(111, 146, 209, 0.15);
+    }
+
+    .contact-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 32px 90px rgba(15, 23, 42, 0.15);
+    }
+
+.contact-card img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #1b4f72;
+        margin-bottom: 18px;
+    }
+
+    .contact-card h3 {
+        color: #13294b;
+        margin-bottom: 10px;
+        font-size: 22px;
+    }
+
+    .contact-card p {
+        color: #5f6368;
+        margin: 6px 0;
+    }
+
+    .contact-card .status {
+        display: inline-block;
+        background: #eef6ff;
+        color: #1b4f72;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        margin-top: 12px;
+    }
+
+    .btn-box {
+        margin-top: 18px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .btn-box button {
+        border: none;
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-box button:hover {
+        transform: translateY(-1px);
+        opacity: 0.95;
+    }
+
+    .edit-btn {
+        background: #fbbc04;
+        color: white;
+    }
+
+    .delete-btn {
+        background: #ea4335;
+        color: white;
+    }
+
+    .fav-btn {
+        background: #34a853;
+        color: white;
+    }
+
+    .empty-state {
+        grid-column: 1 / -1;
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px dashed rgba(27, 79, 114, 0.3);
+        color: #475569;
+        padding: 40px 28px;
+        border-radius: 24px;
+        text-align: center;
+        font-size: 18px;
+        box-shadow: 0 18px 48px rgba(27, 79, 114, 0.05);
+    }
+</style>
+<body>
+    
+    <div class="container">
+
+    <div class="hero">
+        <div class="hero-copy">
+            <h1>📒 My Contacts</h1>
+            <h2>Fast contact management with favorites</h2>
+            <p>Keep your contacts organized with rich cards, easy favorites, and browser storage so your list is ready when you return.</p>
+            <small>Tap a contact to favorite it, then edit or delete as needed.</small>
+        </div>
+        <div class="form-box">
+
+        <input type="text" id="personName" placeholder="Full Name">
+
+        <input type="text" id="phoneNumber" placeholder="Phone Number">
+
+        <input type="email" id="emailAddress" placeholder="Email Address">
+
+            <input type="text" id="profilePhoto" placeholder="Photo URL">
+
+        <button id="contactButton" onclick="addContact()">Add Contact</button>
+
+    </div>
+
+    <div id="contactArea"></div>
+
+    </div>
+
+
+<script>
+    
+    let contacts = [];
+    let editIndex = -1;
+
+    function loadContacts() {
+        const saved = localStorage.getItem('contacts');
+        contacts = saved ? JSON.parse(saved) : [];
+    }
+
+    function saveContacts() {
+        localStorage.setItem('contacts', JSON.stringify(contacts));
+    }
+
+    function addContact() {
+        const name = document.getElementById('personName').value;
+        const phone = document.getElementById('phoneNumber').value;
+        const email = document.getElementById('emailAddress').value;
+        const photo = document.getElementById('profilePhoto').value;
+
+        if (name && phone && email && photo) {
+            if (editIndex >= 0) {
+                contacts[editIndex].name = name;
+                contacts[editIndex].phone = phone;
+                contacts[editIndex].email = email;
+                contacts[editIndex].photo = photo;
+                editIndex = -1;
+                document.getElementById('contactButton').textContent = 'Add Contact';
+            } else {
+                const contact = { name: name, phone: phone, email: email, photo: photo, isFavorite: false };
+                contacts.push(contact);
+            }
+            saveContacts();
+            displayContacts();
+            clearForm();
+        } else {
+            alert('Please fill in all fields.');
+        }
+    }
+
+    function displayContacts() {
+        const contactArea = document.getElementById('contactArea');
+        contactArea.innerHTML = '';
+        if (contacts.length === 0) {
+            contactArea.innerHTML = `<div class="empty-state">Your contact book is empty. Add your first contact to get started!</div>`;
+        } else {
+            contacts.forEach((contact, index) => {
+                const contactCard = document.createElement('div');
+                contactCard.className = 'contact-card';
+                contactCard.innerHTML = `
+                    <img src="${contact.photo}" alt="${contact.name}">
+                    <h3><svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+fill="currentColor" viewBox="0 0 24 24" >
+<!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+<path d="M19 2H5c-.55 0-1 .45-1 1v4H2v2h2v2H2v2h2v2H2v2h2v4c0 .55.45 1 1 1h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 18H6V4h13z"></path><path d="M12.5 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5m4.5 9c0-1.66-1.34-3-3-3h-3c-1.66 0-3 1.34-3 3v1h9z"></path>
+</svg>${contact.name}</h3>
+                    <p><svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+fill="currentColor" viewBox="0 0 24 24" >
+<!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+<path d="M18.07 22h.35c.47-.02.9-.26 1.17-.64l2.14-3.09c.23-.33.32-.74.24-1.14s-.31-.74-.64-.97l-4.64-3.09a1.47 1.47 0 0 0-.83-.25c-.41 0-.81.16-1.1.48l-1.47 1.59c-.69-.43-1.61-1.07-2.36-1.82-.72-.72-1.37-1.64-1.82-2.36l1.59-1.47c.54-.5.64-1.32.23-1.93L7.84 2.67c-.22-.33-.57-.57-.97-.64a1.46 1.46 0 0 0-1.13.24L2.65 4.41c-.39.27-.62.7-.64 1.17-.03.69-.16 6.9 4.68 11.74 4.35 4.35 9.81 4.69 11.38 4.69ZM6.88 10.05c-.16.15-.21.39-.11.59.05.09 1.15 2.24 2.74 3.84 1.6 1.6 3.75 2.7 3.84 2.75.2.1.44.06.59-.11l1.99-2.15 3.86 2.57-1.7 2.46c-1.16 0-6.13-.24-9.99-4.1S4 7.06 4 5.91l2.46-1.7 2.57 3.86-2.15 1.99Z"></path>
+</svg> ${contact.phone}</p>
+                    <p><svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+fill="currentColor" viewBox="0 0 24 24" >
+<!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+<path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.47 0 2.96-.37 4.44-1.1l-.89-1.79c-1.2.59-2.4.9-3.56.9-4.41 0-8-3.59-8-8S7.59 4 12 4s8 3.59 8 8v1c0 .69-.31 2-1.5 2-1.4 0-1.49-1.82-1.5-2V8h-2v.03C14.16 7.4 13.13 7 12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5c1.45 0 2.75-.63 3.66-1.62.52.89 1.41 1.62 2.84 1.62 2.27 0 3.5-2.06 3.5-4v-1c0-5.51-4.49-10-10-10m0 13c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3"></path>
+</svg> ${contact.email}</p>
+                    <div class="status">${contact.isFavorite ? 'Favorite' : 'Regular'}</div>
+                    <div class="btn-box">
+                        <button class="fav-btn" onclick="addFavorite(${index})"><svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+fill="currentColor" viewBox="0 0 24 24" >
+<!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+<path d="M11.29 20.66c.2.2.45.29.71.29s.51-.1.71-.29l7.5-7.5c2.35-2.35 2.35-6.05 0-8.41-2.3-2.28-5.85-2.35-8.21-.2-2.36-2.15-5.91-2.09-8.21.2-2.35 2.36-2.35 6.06 0 8.41zM5.21 6.16C6 5.38 7 4.99 8.01 4.99s2.01.39 2.79 1.17l.5.5c.39.39 1.02.39 1.41 0l.5-.5c1.56-1.56 4.02-1.56 5.59 0 1.56 1.57 1.56 4.02 0 5.58l-6.79 6.79-6.79-6.79a3.91 3.91 0 0 1 0-5.58Z"></path>
+</svg></button>
+                        <button class="edit-btn" onclick="editContact(${index})"><svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+fill="currentColor" viewBox="0 0 24 24" >
+<!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+<path d="M5 21h14c1.1 0 2-.9 2-2v-7h-2v7H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2"></path><path d="M7 13v3c0 .55.45 1 1 1h3c.27 0 .52-.11.71-.29l9-9a.996.996 0 0 0 0-1.41l-3-3a.996.996 0 0 0-1.41 0l-9.01 8.99A1 1 0 0 0 7 13m10-7.59L18.59 7 17.5 8.09 15.91 6.5zm-8 8 5.5-5.5 1.59 1.59-5.5 5.5H9z"></path>
+</svg></button>
+                        <button class="delete-btn" onclick="deleteContact(${index})"><svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+fill="currentColor" viewBox="0 0 24 24" >
+<!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+<path d="M17 6V4c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v2H2v2h2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8h2V6zM9 4h6v2H9zM6 20V8h12v12z"></path><path d="M9 10h2v8H9zm4 0h2v8h-2z"></path>
+</svg></button>
+                    </div>
+                `;
+                contactArea.appendChild(contactCard);
+            });
+        }
+    }
+
+    
+    function clearForm() {
+        document.getElementById('personName').value = '';
+        document.getElementById('phoneNumber').value = '';
+        document.getElementById('emailAddress').value = '';
+        document.getElementById('profilePhoto').value = '';
+    }
+
+    function editContact(index) {
+        var contact = contacts[index];
+        document.getElementById('personName').value = contact.name;
+        document.getElementById('phoneNumber').value = contact.phone;   
+        document.getElementById('emailAddress').value = contact.email;
+        document.getElementById('profilePhoto').value = contact.photo;
+        editIndex = index;
+        document.getElementById('contactButton').textContent = 'Save Contact';
+    }
+
+    function deleteContact(index) {
+        contacts.splice(index, 1);
+        saveContacts();
+        displayContacts();
+    }
+
+    function addFavorite(index) {
+        const contact = contacts[index];
+        contact.isFavorite = !contact.isFavorite;
+        saveContacts();
+        displayContacts();
+    }
+
+    function initContacts() {
+        loadContacts();
+        displayContacts();
+    }
+
+    initContacts();
+</script>
+</body>
+</html>
